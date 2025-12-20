@@ -1,125 +1,100 @@
 Kafka Streaming Mini-Pipeline
-Description du Projet
-Ce projet vise à déployer un mini-pipeline de traitement de données en streaming en temps réel à l’aide d’Apache Kafka.
-Il simule un flux de données continu (par exemple, des événements e-commerce ou IoT), depuis la production jusqu'à la consommation, le tout orchestré via Docker et visualisé avec Kafka UI.
+Project Description
+This project aims to deploy a mini real-time streaming data processing pipeline using Apache Kafka. It simulates a continuous data flow (e.g., e-commerce or IoT events), from production to consumption, all orchestrated via Docker and visualized with Kafka UI.
 
-L’objectif est de démontrer la capacité à :
+The goal is to demonstrate the ability to:
+Configure a containerized Big Data environment
+Implement a minimal working example of a Kafka producer/consumer
+Document encountered problems and solutions
 
-Configurer un environnement Big Data conteneurisé
-Mettre en œuvre un exemple fonctionnel minimal de producteur/consommateur Kafka
-Documenter les problèmes et solutions rencontrés
+Chosen Tool
+Apache Kafka (with Zookeeper)
+Kafka UI (web visualization interface)
 
-Outil choisi
-Apache Kafka (avec Zookeeper)
-Kafka UI (interface web de visualisation)
+Why This Choice?
+Kafka is the industry-standard solution for real-time stream processing, widely used for its reliability, scalability, and low latency. It naturally integrates into a modern Big Data ecosystem (data lakes, stream processing, analytics).
+In this project, Kafka allows for easy simulation of a streaming pipeline with a producer and consumer, while providing good visibility via Kafka UI.
 
-Pourquoi ce choix ?
-Kafka est la solution de référence pour le traitement de flux en temps réel, largement utilisée dans l'industrie pour sa fiabilité, sa scalabilité et sa faible latence. Il s'intègre naturellement dans un écosystème Big Data moderne (data lakes, traitements stream, analytics).
-Dans ce projet, Kafka permet de simuler facilement un pipeline de streaming avec un producteur et un consommateur, tout en offrant une bonne visibilité via Kafka UI.
+Installation Steps Performed
 
-/////////////////// A MODIFIER /////////////////////////////
+////////////////// A REMPLIR //////////////////////
 
-Étapes d'installation réalisées
-Docker Desktop déjà installé et fonctionnel
 
-WSL2 (si sous Windows) activé
-
-Création du fichier docker-compose.yml définissant les services Zookeeper, Kafka Broker et Kafka UI
-
-Lancement des services avec la commande :
-
-bash
-docker-compose up -d
-Installation des dépendances Python pour le producteur et le consommateur :
-
-bash
-pip install -r producer/requirements.txt
-pip install -r consumer/requirements.txt
 Minimal Working Example
-1. Lancer l'infrastructure
-bash
-docker-compose up -d
-2. Créer un topic Kafka
-bash
-docker exec -it kafka-broker kafka-topics --create --topic events --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
-3. Exécuter le consumer (écoute les messages)
-bash
-python consumer/consumer.py
-4. Exécuter le producer (envoie des événements)
-bash
-python producer/producer.py
-Résultat attendu : Les événements JSON (ex: {"order_id": 123, "product": "laptop", "timestamp": "..."}) sont affichés en temps réel dans le terminal du consumer.
+1. Launch the infrastructure
 
-/////////////////// A MODIFIER /////////////////////////////
+////////////////// A REMPLIR //////////////////////
 
-Preuves d'exécution
-Screenshots (à ajouter dans /screenshots)
-01-docker-running.png – Docker Desktop avec les conteneurs actifs
+2. Create a Kafka topic
 
-02-containers-up.png – Output de docker ps
+////////////////// A REMPLIR //////////////////////
 
-03-kafka-ui-topic.png – Interface Kafka UI montrant le topic events
+3. Run the consumer (listens for messages)
 
-04-producer.png – Terminal du producer en cours d'exécution
+////////////////// A REMPLIR //////////////////////
 
-05-consumer.png – Terminal du consumer affichant les messages
+4. Run the producer (sends events)
 
-Logs (à copier ici après exécution)
+////////////////// A REMPLIR //////////////////////.
+
+Execution Proof
+Screenshots (to be added in /screenshots)
+01-docker-running.png – Docker Desktop with active containers
+
+02-containers-up.png – Output of docker ps
+
+03-kafka-ui-topic.png – Kafka UI interface showing the events topic
+
+04-producer.png – Producer terminal in execution
+
+05-consumer.png – Consumer terminal displaying messages
+
+Logs (to be copied here after execution)
 text
 [PRODUCER LOGS]
 ...
 [CONSUMER LOGS]
 ...
-Kafka dans l'écosystème Big Data
-Kafka joue le rôle de système de messagerie distribuée et de bus d'événements dans une architecture Big Data.
-Il permet :
 
-Ingestion en temps réel : collecte de flux de données depuis diverses sources (capteurs, logs, applications)
 
-Découplage : séparation entre producteurs et consommateurs de données
 
-Intégration : interface avec des outils comme Spark Streaming, Flink, ou des bases de données (via Kafka Connect)
+Kafka in the Big Data Ecosystem
+Kafka plays the role of a distributed messaging system and event bus in a Big Data architecture.
+It enables:
+Real-time ingestion: collection of data streams from various sources (sensors, logs, applications)
+Decoupling: separation between data producers and consumers
+Integration: interface with tools like Spark Streaming, Flink, or databases (via Kafka Connect)
 
-Stockage temporaire : les données sont conservées dans des topics avec une rétention configurable
-Dans un pipeline complet, Kafka est souvent la première étape avant le traitement stream/ batch et le stockage dans un data lake (S3, HDFS) ou un entrepôt de données.
+Temporary storage: data is retained in topics with configurable retention
+In a complete pipeline, Kafka is often the first step before stream/batch processing and storage in a data lake (S3, HDFS) or data warehouse.
 
-/////////////////// A MODIFIER /////////////////////////////
+Challenges Encountered and Solutions
 
-Challenges rencontrés et solutions
-(À compléter après l’implémentation)
-Exemple de structure :
-
-Problème : Le consumer ne reçoit pas les messages.
-Cause : Mauvais bootstrap-server ou topic inexistant.
-Solution : Vérification de la configuration et création explicite du topic.
-
-Problème : Kafka UI inaccessible sur le port 8080.
-Cause : Port déjà occupé.
-Solution : Modification du port dans docker-compose.yml.
+////////////////// A REMPLIR //////////////////////
 
 My Setup Notes
-(Section obligatoire – à rédiger après avoir surmonté un problème spécifique)
 
-Problème : (Décrire brièvement le souci, par exemple : "Impossible de lancer Kafka Broker : erreur de connexion à Zookeeper")
-Logs/Screenshots :
+
+////////////////// A REMPLIR //////////////////////
+
+Problem: (Briefly describe the issue, e.g., "Unable to launch Kafka Broker: Zookeeper connection error")
+Logs/Screenshots:
 
 text
-[Inclure ici un extrait de log ou une capture d'erreur]
-Processus de résolution :
+[Include log snippet or error screenshot here]
+Resolution Process:
 
-J’ai vérifié les logs de Zookeeper avec docker logs zookeeper.
+I checked Zookeeper logs with docker logs zookeeper.
 
-J’ai constaté que le broker tentait de se connecter avant que Zookeeper ne soit prêt.
+I noticed the broker was attempting to connect before Zookeeper was ready.
 
-J’ai ajouté une dépendance depends_on et un healthcheck dans le docker-compose.yml.
+I added a depends_on dependency and a healthcheck in docker-compose.yml.
 
-Après redémarrage, les services se sont lancés correctement.
+After restarting, the services launched correctly.
 
-Leçon retenue : Dans un environnement conteneurisé, l'ordre de démarrage et les délais de disponibilité des services sont critiques. Il faut prévoir des mécanismes d'attente ou des vérifications de santé.
+Lesson learned: In a containerized environment, service startup order and availability delays are critical. It's necessary to implement wait mechanisms or health checks.
 
-/////////////////// A MODIFIER /////////////////////////////
-
-Structure du repository
+Repository Structure
 text
 kafka-streaming-mini-pipeline/
 ├── docker-compose.yml
