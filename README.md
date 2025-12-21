@@ -12,7 +12,7 @@ This project is a small, working Kafka streaming pipeline built for a Big Data c
 
 **Why Kafka matters in Big Data:** In Big Data systems, data often arrives continuously (logs, events, clicks, sensor data). Kafka is commonly used to reliably transport and buffer these event streams so downstream applications can process them independently.
 
-**Why Kafka was chosen here:** This project needed a simple, realistic streaming backbone. Kafka is a good fit because it clearly demonstrates producer/consumer decoupling, streaming behavior, and offset management through consumer groups.
+**Why Kafka was chosen here:** This project needed a simple, realistic streaming backbone. Kafka is a good fit because it clearly demonstrates producer/consumer decoupling, streaming behavior, and offset management through consumer groups. Also, among all the labs we did during this course of big data framework, Kafka wasn't one of them so we decided to use it for our project to have a better understanding of it and get familiar with it.
 
 ## 3. Global Architecture Overview
 
@@ -202,3 +202,4 @@ My debugging process (from the project report):
 5) I restarted the stack with `docker compose down -v` and `docker compose up -d`, then rechecked Kafka UI.
 
 This was a useful lesson: in containerized environments, connectivity issues often come from advertised listeners / wrong network context (host vs Docker network), not from the application logic itself.
+
