@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments (must not be committed)
+venv/
+.venv/
+
+# Local temp / analysis artifacts
+.tmp_img_venv/
+_pdf_images/
+_pdf_text.txt
+_tmp_analyze_images.py
+
+# OS
+.DS_Store
+Thumbs.db
