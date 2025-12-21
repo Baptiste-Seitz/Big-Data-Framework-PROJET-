@@ -14,7 +14,7 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - "9092:9092"   # accès depuis ton PC (Python)
+      - "9092:9092"   # accès depuis mon PC (Python)
       - "29092:29092" # accès depuis Docker (Kafka UI)
     environment:
       KAFKA_BROKER_ID: 1
